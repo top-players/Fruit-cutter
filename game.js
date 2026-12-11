@@ -176,7 +176,7 @@ function endRound() {
   if (score >= CFG.TARGET_SCORE) {
     gameOverTitleEl.textContent = "You Win a Prize!";
   } else {
-    gameOverTitleEl.textContent = "Time's Up! Need 150";
+    gameOverTitleEl.textContent = `Time's Up! Need ${CFG.TARGET_SCORE}`;
   }
   gameOverOverlay.classList.remove("hidden");
 }
