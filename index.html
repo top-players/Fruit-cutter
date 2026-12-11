@@ -4,28 +4,50 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Finger Fruit Ninja</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
 </head>
 <body>
   <div id="app">
+    <div class="sky-clouds" aria-hidden="true"></div>
     <canvas id="gameCanvas"></canvas>
 
     <div id="hud">
-      <div class="hud-item">Score: <span id="score">0</span></div>
-      <div class="hud-item">Best: <span id="bestScore">0</span></div>
-      <div class="hud-item">Time: <span id="timeLeft">60</span>s</div>
+      <div class="hud-pill score-pill">Score: <span id="score">0</span></div>
+      <div class="hud-pill best-pill">Best: <span id="bestScore">0</span></div>
+      <div class="hud-pill time-pill">Time: <span id="timeLeft">60</span>s</div>
     </div>
 
     <div id="controls">
-      <button id="webcamBtn" type="button">Enable Webcam</button>
-      <button id="restartBtn" type="button">Restart</button>
+      <button id="shakeBtn" class="game-btn btn-pink" type="button">Shake: ON</button>
+      <button id="webcamBtn" class="game-btn btn-blue" type="button">Enable Webcam</button>
+      <button id="restartBtn" class="game-btn btn-orange" type="button">Restart</button>
+    </div>
+
+    <div id="startOverlay" class="overlay">
+      <div class="overlay-card">
+        <h1 class="game-title">Fruit Cutter!</h1>
+        <p class="overlay-sub">Slice fruits with your mouse, touch, or webcam finger!</p>
+        <button id="playBtn" class="game-btn btn-green btn-lg" type="button">Play</button>
+      </div>
+    </div>
+
+    <div id="gameOverOverlay" class="overlay hidden">
+      <div class="overlay-card">
+        <h2 id="gameOverTitle" class="game-title">Time's Up!</h2>
+        <div class="final-badge">Final Score: <span id="finalScore">0</span> / 150</div>
+        <button id="playAgainBtn" class="game-btn btn-pink btn-lg" type="button">Play Again</button>
+      </div>
     </div>
 
     <video id="webcamVideo" playsinline autoplay muted></video>
   </div>
 
+  <script src="fruits.config.js"></script>
   <script src="game.js"></script>
 </body>
 </html>
