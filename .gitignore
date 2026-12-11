@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Runtime-generated game files
+best_score.txt
+hand_landmarker.task
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
